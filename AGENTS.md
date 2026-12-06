@@ -23,17 +23,17 @@ The human author writes 100% of the dissertation text. You are a research assist
 | `agents/`                        | Read / Write   | Research notes, paper summaries, outlines, literature matrices, review reports, and advisor feedback. |
 | `scripts/layout/`                | Read / Write   | Helper scripts for layout, figure generation, and visual QA.                                          |
 | `scripts/chapters/`              | Read / Write   | **Read-only** analysis/linting scripts that inspect `src/chapters/` without modifying it.             |
-| `out/`                           | Generated only | Compiled PDFs and page PNGs produced by `task`. Never edit by hand.                                   |
-| `Taskfile.yml`                   | Read / Write   | Project build and check commands.                                                                     |
+| `out/`                           | Generated only | Compiled PDFs and page PNGs produced by `mise`. Never edit by hand.                                   |
+| `mise.toml`                      | Read / Write   | Project tool versions and build/check tasks.                                                          |
 
 ## Commands
 
-Run project tasks from the repository root via `task`:
+Run project tasks from the repository root via `mise run`:
 
-- `task build` — Compile `src/main.typ` to `out/dissertation.pdf`. Run after any change to templates, layout, or bibliography.
-- `task watch` — Recompile automatically while editing.
-- `task pages` — Render pages to PNG in `out/pages/`. Run and visually inspect the rendered images whenever changing typography, margins, tables, or figures.
-- `task clean` — Clear generated files in `out/`.
+- `mise run build` — Compile `src/main.typ` to `out/dissertation.pdf`. Run after any change to templates, layout, or bibliography.
+- `mise run watch` — Recompile automatically while editing.
+- `mise run pages` — Render pages to PNG in `out/pages/`. Run and visually inspect the rendered images whenever changing typography, margins, tables, or figures.
+- `mise run clean` — Clear generated files in `out/`.
 
 ## Research & Citation Integrity
 
@@ -55,7 +55,7 @@ When asked to review or critique a chapter:
 
 - Keep all visual styling, headers/footers, margins, and typography rules inside `src/layout/` (never inside `src/chapters/`).
 - Prefer native Typst mechanisms (bibliography `@key`, labels `<label>`, cross-references `@label`) over hardcoded numbers or manual formatting.
-- Verify every layout change with `task build` and inspect `out/pages/` via `task pages` for overflows, orphan headings, broken tables, or awkward page breaks.
+- Verify every layout change with `mise run build` and inspect `out/pages/` via `mise run pages` for overflows, orphan headings, broken tables, or awkward page breaks.
 
 ## Git Hygiene
 

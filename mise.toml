@@ -1,0 +1,30 @@
+[tools]
+powershell = "latest"
+typst = "latest"
+uv = "latest"
+
+[tasks.build]
+description = "Compile the dissertation to PDF"
+sources = ["src/**/*"]
+outputs = ["out/dissertation.pdf"]
+run = "typst compile --root . src/main.typ out/dissertation.pdf"
+
+[tasks.watch]
+description = "Recompile the PDF automatically on every save"
+run = "typst watch --root . src/main.typ out/dissertation.pdf"
+
+[tasks.pages]
+description = "Render every page to PNG so your agent can visually inspect the layout"
+shell = "pwsh -NoProfile -Command"
+run = """
+if (Test-Path out/pages) { Remove-Item -Recurse -Force out/pages }
+New-Item -ItemType Directory -Force out/pages | Out-Null
+typst compile --root . --format png --ppi 144 src/main.typ 'out/pages/page-{p}.png'
+"""
+
+[tasks.clean]
+description = "Remove compiled output while keeping out/.keep"
+shell = "pwsh -NoProfile -Command"
+run = """
+Get-ChildItem out -Force | Where-Object Name -ne '.keep' | Remove-Item -Recurse -Force
+"""
