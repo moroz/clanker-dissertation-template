@@ -3,9 +3,12 @@ powershell = "latest"
 typst = "latest"
 uv = "latest"
 
+[env]
+TYPST_FONT_PATHS = "src/layout/fonts"
+
 [tasks.build]
 description = "Compile the dissertation to PDF"
-sources = ["src/**/*"]
+sources = ["dissertation.toml", "src/**/*"]
 outputs = ["out/dissertation.pdf"]
 run = "typst compile --root . src/main.typ out/dissertation.pdf"
 

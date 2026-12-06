@@ -24,6 +24,7 @@ The human author writes 100% of the dissertation text. You are a research assist
 | `scripts/layout/`                | Read / Write   | Helper scripts for layout, figure generation, and visual QA.                                          |
 | `scripts/chapters/`              | Read / Write   | **Read-only** analysis/linting scripts that inspect `src/chapters/` without modifying it.             |
 | `out/`                           | Generated only | Compiled PDFs and page PNGs produced by `mise`. Never edit by hand.                                   |
+| `dissertation.toml`              | Read / Write   | Dissertation metadata (title, author, institution, supervisor, language).                             |
 | `mise.toml`                      | Read / Write   | Project tool versions and build/check tasks.                                                          |
 
 ## Commands

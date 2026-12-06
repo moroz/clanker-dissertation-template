@@ -1,0 +1,21 @@
+title = "Can You Let a Clanker Write Your Dissertation Without Jeopardizing Your Odds of Graduation?"
+subtitle = "An Empirical Study in Academic Plausible Deniability, No Cap"
+type = "Bachelor's Dissertation"
+lang = "en"
+region = "PL"
+date = "2026-12-06"
+
+[author]
+name = "Kamil TumuⓁec"
+email = "kamil.tumulec@poczta.fm"
+student_id = "213700"
+
+[institution]
+name = "University of Applied SWAG"
+faculty = "Faculty of Computational Vibes"
+department = "Department of Agentic Studies"
+program = "BSc in Prompt Engineering"
+city = "Radom"
+
+[supervision]
+supervisor = "Prof. Mącigniew Kutaśko, PhD"
