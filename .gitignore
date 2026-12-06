@@ -1,0 +1,22 @@
+# Compiled output (PDFs, rendered page PNGs), while keeping the folder tracked
+out/*
+!out/.keep
+
+# Task checksum cache
+.task/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# Local secrets / environment files
+.env
+.env.*
+
+# Python / helper script caches
+__pycache__/
+*.pyc
+.venv/

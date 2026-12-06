@@ -1,0 +1,37 @@
+version: "3"
+
+vars:
+  ENTRY: src/main.typ
+  OUTPUT: out/dissertation.pdf
+
+tasks:
+  default:
+    desc: Compile the dissertation PDF
+    cmds:
+      - task: build
+
+  build:
+    desc: Compile the dissertation to PDF
+    sources:
+      - src/**/*
+    generates:
+      - "{{.OUTPUT}}"
+    cmds:
+      - typst compile --root . {{.ENTRY}} {{.OUTPUT}}
+
+  watch:
+    desc: Recompile the PDF automatically on every save
+    cmds:
+      - typst watch --root . {{.ENTRY}} {{.OUTPUT}}
+
+  pages:
+    desc: Render every page to PNG so your agent can visually inspect the layout
+    cmds:
+      - rm -rf out/pages
+      - mkdir -p out/pages
+      - typst compile --root . --format png --ppi 144 {{.ENTRY}} "out/pages/page-{p}.png"
+
+  clean:
+    desc: Remove compiled output while keeping out/.keep
+    cmds:
+      - rm -rf out/*
